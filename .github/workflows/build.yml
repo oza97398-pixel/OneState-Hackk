@@ -1,0 +1,24 @@
+name: Build OneState Hack for iOS
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Compile for iOS (arm64)
+      run: |
+        clang++ -dynamiclib -std=c++11 -framework Foundation \
+          -o OneState_Hack.dylib OneState_Final.cpp -lpthread
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: OneState_Hack_dylib
+        path: OneState_Hack.dylib
